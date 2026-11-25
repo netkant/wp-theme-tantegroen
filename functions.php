@@ -14,9 +14,18 @@ use TanteGroen\MegaMenu;
 use TanteGroen\AdvancedCustomFields;
 use TanteGroen\BlockCategories;
 use TanteGroen\AllowedBlocks;
+use TanteGroen\WooCommerce\ContentWrapper;
 use TanteGroen\WooCommerce\ProductCategory\CategoryArchiveHeader;
 use TanteGroen\WooCommerce\ProductCategory\CategoryGridHeader;
 use TanteGroen\WooCommerce\ProductLoop\ProductCard;
+use TanteGroen\WooCommerce\ProductSingle\ProductAccordions;
+use TanteGroen\WooCommerce\ProductSingle\ProductAttributeButtons;
+use TanteGroen\WooCommerce\ProductSingle\ProductBundleYarnItems;
+use TanteGroen\WooCommerce\ProductSingle\ProductColorSwatches;
+use TanteGroen\WooCommerce\ProductSingle\ProductGallery;
+use TanteGroen\WooCommerce\ProductSingle\ProductHighlights;
+use TanteGroen\WooCommerce\ProductSingle\ProductKitPatternLink;
+use TanteGroen\WooCommerce\ProductSingle\ProductSummary;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,8 +58,17 @@ Feature::bootstrap(
 		AdvancedCustomFields::class,
 		BlockCategories::class,
 		AllowedBlocks::class,
+		ContentWrapper::class,
 		CategoryArchiveHeader::class,
 		CategoryGridHeader::class,
 		ProductCard::class,
+		ProductGallery::class,
+		ProductSummary::class,
+		ProductHighlights::class,
+		ProductKitPatternLink::class,
+		ProductAccordions::class,
+		ProductColorSwatches::class,
+		ProductAttributeButtons::class,
+		ProductBundleYarnItems::class,
 	)
 );

@@ -26,7 +26,7 @@
             "name": "tabs",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "Fanerne i venstre kolonne. Hver fane har sine egne kolonner.",
+            "instructions": "Fanerne i venstre kolonne. Hver fane har sine egne kolonner og billedblokke.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -88,7 +88,7 @@
                     "name": "columns",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "Kategori, attribut og tag viser automatisk produkter under titlen. Billedblokke vises til højre.",
+                    "instructions": "Kategori, attribut og tag viser automatisk produkter under titlen. Produkter lader dig selv vælge produkter.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -123,7 +123,7 @@
                                 "category": "Produktkategori",
                                 "attribute": "Produktattribut",
                                 "tag": "Produkttag",
-                                "image": "Billedblok"
+                                "products": "Produkter"
                             },
                             "default_value": "category",
                             "return_format": "value",
@@ -238,22 +238,57 @@
                             "parent_repeater": "field_tg_mm_columns"
                         },
                         {
+                            "key": "field_tg_mm_col_products",
+                            "label": "Produkter",
+                            "name": "products",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Vælg og sorter produkterne i kolonnen.",
+                            "required": 1,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_tg_mm_col_type",
+                                        "operator": "==",
+                                        "value": "products"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "product"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "id",
+                            "min": 1,
+                            "max": 20,
+                            "allow_in_bindings": 0,
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "bidirectional": 0,
+                            "bidirectional_target": [],
+                            "parent_repeater": "field_tg_mm_columns"
+                        },
+                        {
                             "key": "field_tg_mm_col_title",
                             "label": "Titel",
                             "name": "title",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Valgfri. Standard er navnet på kategorien, attributten eller tagget.",
+                            "instructions": "Valgfri for kategori, attribut og tag (standard er termens navn). Påkrævet for produkter.",
                             "required": 0,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_tg_mm_col_type",
-                                        "operator": "!=",
-                                        "value": "image"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "40",
                                 "class": "",
@@ -280,7 +315,7 @@
                                     {
                                         "field": "field_tg_mm_col_type",
                                         "operator": "!=",
-                                        "value": "image"
+                                        "value": "products"
                                     }
                                 ]
                             ],
@@ -300,22 +335,57 @@
                             "parent_repeater": "field_tg_mm_columns"
                         },
                         {
-                            "key": "field_tg_mm_col_image",
+                            "key": "field_tg_mm_col_see_all",
+                            "label": "Se alle-link",
+                            "name": "see_all",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Valgfrit. Ellers bruges kategori-\/attribut-\/tag-arkivet. På produkter er linket påkrævet for at vise \"Se alle\".",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_repeater": "field_tg_mm_columns"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_tg_mm_images",
+                    "label": "Billedblokke",
+                    "name": "images",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "Vises til højre for kolonnerne.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "field_tg_mm_img_text",
+                    "button_label": "Tilføj billedblok",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_tg_mm_tabs",
+                    "sub_fields": [
+                        {
+                            "key": "field_tg_mm_img_image",
                             "label": "Billede",
                             "name": "image",
                             "aria-label": "",
                             "type": "image",
                             "instructions": "",
                             "required": 1,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_tg_mm_col_type",
-                                        "operator": "==",
-                                        "value": "image"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "33",
                                 "class": "",
@@ -331,26 +401,18 @@
                             "max_size": "",
                             "mime_types": "",
                             "allow_in_bindings": 0,
-                            "preview_size": "medium",
-                            "parent_repeater": "field_tg_mm_columns"
+                            "preview_size": "thumbnail",
+                            "parent_repeater": "field_tg_mm_images"
                         },
                         {
-                            "key": "field_tg_mm_col_text",
+                            "key": "field_tg_mm_img_text",
                             "label": "Tekst",
                             "name": "text",
                             "aria-label": "",
                             "type": "text",
                             "instructions": "Vises under billedet til venstre.",
                             "required": 0,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_tg_mm_col_type",
-                                        "operator": "==",
-                                        "value": "image"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "33",
                                 "class": "",
@@ -362,25 +424,17 @@
                             "placeholder": "Guide til at vælge størrelse",
                             "prepend": "",
                             "append": "",
-                            "parent_repeater": "field_tg_mm_columns"
+                            "parent_repeater": "field_tg_mm_images"
                         },
                         {
-                            "key": "field_tg_mm_col_link",
+                            "key": "field_tg_mm_img_link",
                             "label": "Link",
                             "name": "link",
                             "aria-label": "",
                             "type": "link",
                             "instructions": "Linkteksten vises under billedet til højre, fx \"Læs mere\".",
                             "required": 0,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_tg_mm_col_type",
-                                        "operator": "==",
-                                        "value": "image"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "34",
                                 "class": "",
@@ -388,7 +442,7 @@
                             },
                             "return_format": "array",
                             "allow_in_bindings": 0,
-                            "parent_repeater": "field_tg_mm_columns"
+                            "parent_repeater": "field_tg_mm_images"
                         }
                     ]
                 }
@@ -471,10 +525,10 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Faner, kolonner og ekstra links for en mega menu.",
+    "description": "Faner, kolonner, billedblokke og ekstra links for en mega menu.",
     "show_in_rest": 0,
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793881200
+    "modified": 1794389825
 }

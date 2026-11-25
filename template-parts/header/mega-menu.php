@@ -71,22 +71,14 @@ if ( empty( $tabs ) && empty( $links ) ) {
 
 		<?php foreach ( $tabs as $index => $tab ) : ?>
 			<?php
-			$list_columns  = array();
-			$image_columns = array();
-
-			foreach ( $tab['columns'] ?: array() as $column ) {
-				if ( 'image' === ( $column['type'] ?? '' ) ) {
-					$image_columns[] = $column;
-				} else {
-					$list_columns[] = $column;
-				}
-			}
+			$list_columns = $tab['columns'] ?: array();
+			$image_cards  = $tab['images'] ?: array();
 
 			$panel_class = 'mega-menu__panel';
-			if ( ! $list_columns && $image_columns ) {
+			if ( ! $list_columns && $image_cards ) {
 				$panel_class .= ' mega-menu__panel--media-only';
-			} elseif ( $image_columns ) {
-				$panel_class .= ' mega-menu__panel--media-' . min( count( $image_columns ), 3 );
+			} elseif ( $image_cards ) {
+				$panel_class .= ' mega-menu__panel--media-' . min( count( $image_cards ), 3 );
 			}
 			?>
 			<div class="<?php echo esc_attr( $panel_class ); ?>" id="<?php echo esc_attr( $panel_id . '-panel-' . $index ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $panel_id . '-tab-' . $index ); ?>"<?php echo 0 === $index ? '' : ' hidden'; ?>>
@@ -98,10 +90,10 @@ if ( empty( $tabs ) && empty( $links ) ) {
 					</div>
 				<?php endif; ?>
 
-				<?php if ( $image_columns ) : ?>
+				<?php if ( $image_cards ) : ?>
 					<div class="mega-menu__media">
-						<?php foreach ( $image_columns as $column ) : ?>
-							<?php get_template_part( 'template-parts/header/mega-menu-column', null, array( 'column' => $column ) ); ?>
+						<?php foreach ( $image_cards as $card ) : ?>
+							<?php get_template_part( 'template-parts/header/mega-menu-card', null, array( 'card' => $card ) ); ?>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>

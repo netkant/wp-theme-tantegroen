@@ -1,0 +1,146 @@
+@use '../abstracts' as *;
+
+.woocommerce div.product {
+	.variations {
+		tr:has(.product-color-swatches) {
+			th.label {
+				display: none;
+			}
+
+			td.value {
+				display: block;
+				width: 100%;
+			}
+		}
+	}
+}
+
+.product-color-swatches {
+	width: 100%;
+
+	&__header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--sm);
+		margin-bottom: var(--wp--preset--spacing--sm);
+	}
+
+	&__name {
+		font-family: var(--wp--preset--font-family--open-sans);
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	&__selected {
+		font-family: var(--wp--preset--font-family--open-sans);
+		font-size: var(--wp--preset--font-size--small);
+		text-align: right;
+	}
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		margin: 0;
+		padding: 0;
+
+		&.is-hidden {
+			display: none;
+		}
+	}
+
+	&__swatch,
+	&__more {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		cursor: pointer;
+		appearance: none;
+	}
+
+	&__swatch {
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -5px;
+			border: 1px solid transparent;
+			border-radius: 50%;
+			pointer-events: none;
+		}
+
+		&[aria-pressed='true']::after,
+		.is-selected &::after {
+			border-color: #000;
+		}
+
+		&:disabled,
+		.is-disabled & {
+			cursor: not-allowed;
+		}
+	}
+
+	&__image,
+	&__fallback {
+		display: block;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	&__fallback {
+		background: color-mix(in srgb, currentColor 12%, transparent);
+	}
+
+	&__item.is-out-of-stock .product-color-swatches__swatch::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			to top right,
+			transparent calc(50% - 0.5px),
+			currentColor 0,
+			currentColor calc(50% + 0.5px),
+			transparent 0
+		);
+		opacity: 0.55;
+		pointer-events: none;
+		border-radius: 50%;
+	}
+
+	&__more {
+		border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		font-family: var(--wp--preset--font-family--open-sans);
+		font-size: var(--wp--preset--font-size--small);
+		line-height: 1;
+	}
+
+	&__select {
+		position: absolute !important;
+		width: 1px !important;
+		height: 1px !important;
+		padding: 0 !important;
+		margin: -1px !important;
+		overflow: hidden !important;
+		clip: rect(0, 0, 0, 0) !important;
+		white-space: nowrap !important;
+		border: 0 !important;
+	}
+}

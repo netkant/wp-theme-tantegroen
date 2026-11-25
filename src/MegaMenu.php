@@ -300,14 +300,14 @@ class MegaMenu extends Feature {
 	}
 
 	/**
-	 * Title and URL for a column, without products: the term archive for
-	 * product columns, the card link for image columns.
+	 * Title and URL for a column or image block, without products.
 	 *
-	 * @param array $column Column repeater row.
+	 * @param array $column Column or image-block repeater row.
 	 * @return array{title: string, url: string}|null
 	 */
 	public static function get_column_link( array $column ): ?array {
-		if ( 'image' === ( $column['type'] ?? '' ) ) {
+		// Image blocks live in the tab's `images` repeater (no `type` key).
+		if ( ! isset( $column['type'] ) ) {
 			$link  = $column['link'] ?: array();
 			$title = ( $column['text'] ?? '' ) ?: ( $link['title'] ?? '' );
 
@@ -317,15 +317,73 @@ class MegaMenu extends Feature {
 			) : null;
 		}
 
-		$term = self::get_column_term( $column );
-		if ( ! $term ) {
+		$title = self::get_column_title( $column );
+		$url   = self::get_column_see_all_url( $column );
+
+		if ( '' === $title || '' === $url ) {
 			return null;
 		}
 
 		return array(
-			'title' => ( $column['title'] ?? '' ) ?: $term->name,
-			'url'   => self::get_term_archive_url( $term ),
+			'title' => $title,
+			'url'   => $url,
 		);
+	}
+
+	/**
+	 * Display title for a column.
+	 *
+	 * @param array $column Column repeater row.
+	 * @return string
+	 */
+	public static function get_column_title( array $column ): string {
+		if ( ! empty( $column['title'] ) ) {
+			return (string) $column['title'];
+		}
+
+		$term = self::get_column_term( $column );
+
+		return $term ? $term->name : '';
+	}
+
+	/**
+	 * "Se alle" URL: custom link if set, otherwise the term archive.
+	 *
+	 * @param array $column Column repeater row.
+	 * @return string
+	 */
+	public static function get_column_see_all_url( array $column ): string {
+		$see_all = $column['see_all'] ?: array();
+		if ( ! empty( $see_all['url'] ) ) {
+			return (string) $see_all['url'];
+		}
+
+		$term = self::get_column_term( $column );
+
+		return $term ? self::get_term_archive_url( $term ) : '';
+	}
+
+	/**
+	 * Product IDs for a column: chosen products, or products in the selected term.
+	 *
+	 * @param array $column Column repeater row.
+	 * @return int[]
+	 */
+	public static function get_column_product_ids( array $column ): array {
+		if ( 'products' === ( $column['type'] ?? '' ) ) {
+			return array_values(
+				array_filter(
+					array_map( 'intval', (array) ( $column['products'] ?? array() ) )
+				)
+			);
+		}
+
+		$term = self::get_column_term( $column );
+		if ( ! $term ) {
+			return array();
+		}
+
+		return self::query_term_products( $term, (int) ( $column['limit'] ?? 0 ) ?: self::DEFAULT_LIMIT );
 	}
 
 	/**
@@ -335,7 +393,7 @@ class MegaMenu extends Feature {
 	 * @param int     $limit Max number of products.
 	 * @return int[]
 	 */
-	public static function get_column_products( WP_Term $term, int $limit = self::DEFAULT_LIMIT ): array {
+	public static function query_term_products( WP_Term $term, int $limit = self::DEFAULT_LIMIT ): array {
 		$tax_query = array(
 			array(
 				'taxonomy' => $term->taxonomy,

@@ -1,0 +1,123 @@
+{
+    "key": "group_tg_product_highlights",
+    "title": "Produktfordele",
+    "fields": [
+        {
+            "key": "field_tg_ph_items",
+            "label": "Produktfordele",
+            "name": "product_highlights",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Vises under \"Læg i kurv\" på produktsider. Typisk fire punkter i et 2×2-gitter.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_tg_ph_label",
+            "button_label": "Tilføj punkt",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_tg_ph_icon",
+                    "label": "Ikon",
+                    "name": "icon",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "svg,png,jpg,jpeg,webp",
+                    "allow_in_bindings": 0,
+                    "preview_size": "thumbnail",
+                    "parent_repeater": "field_tg_ph_items"
+                },
+                {
+                    "key": "field_tg_ph_label",
+                    "label": "Overskrift",
+                    "name": "label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "Altid hurtig levering",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_tg_ph_items"
+                },
+                {
+                    "key": "field_tg_ph_text",
+                    "label": "Tekst",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 2,
+                    "placeholder": "Bestil inden kl. 12 på hverdage, for levering næste hverdag",
+                    "new_lines": "br",
+                    "parent_repeater": "field_tg_ph_items"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "shop-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Produktfordele under kurv-handlingen på produktsider.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1762860000
+}

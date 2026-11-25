@@ -1,0 +1,115 @@
+@use '../abstracts' as *;
+
+.woocommerce div.product {
+	.variations {
+		tr:has(.product-attribute-buttons) {
+			th.label {
+				display: none;
+			}
+
+			td.value {
+				display: block;
+				width: 100%;
+			}
+		}
+	}
+}
+
+.product-attribute-buttons {
+	width: 100%;
+
+	&__header {
+		display: flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--xs);
+		margin-bottom: var(--wp--preset--spacing--sm);
+	}
+
+	&__name {
+		font-family: var(--wp--preset--font-family--open-sans);
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	&__check {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--wp--preset--color--primary);
+		line-height: 0;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__check-icon {
+		width: 16px;
+		height: 16px;
+	}
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		margin: 0;
+		padding: 0;
+	}
+
+	&__option {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 72px;
+		min-height: 40px;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid color-mix(in srgb, var(--wp--preset--color--text) 18%, transparent);
+		border-radius: 0;
+		background: transparent;
+		color: var(--wp--preset--color--text);
+		font-family: var(--wp--preset--font-family--open-sans);
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 400;
+		line-height: 1.2;
+		text-align: center;
+		cursor: pointer;
+		appearance: none;
+
+		&[aria-pressed='true'],
+		.is-selected & {
+			border-color: var(--wp--preset--color--primary);
+			background: var(--wp--preset--color--primary);
+			color: var(--wp--preset--color--background);
+		}
+
+		&:disabled,
+		.is-disabled & {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	&__item.is-out-of-stock .product-attribute-buttons__option {
+		text-decoration: line-through;
+	}
+
+	&__select {
+		position: absolute !important;
+		width: 1px !important;
+		height: 1px !important;
+		padding: 0 !important;
+		margin: -1px !important;
+		overflow: hidden !important;
+		clip: rect(0, 0, 0, 0) !important;
+		white-space: nowrap !important;
+		border: 0 !important;
+	}
+}

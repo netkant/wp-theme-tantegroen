@@ -65,6 +65,8 @@ class Theme extends Feature {
 		add_theme_support( 'editor-styles' );
 		add_theme_support( 'wp-block-styles' );
 		add_theme_support( 'woocommerce' );
+		add_theme_support( 'wc-product-gallery-slider' );
+		add_theme_support( 'wc-product-gallery-lightbox' );
 	}
 
 	/**

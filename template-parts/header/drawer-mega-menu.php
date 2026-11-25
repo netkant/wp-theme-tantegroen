@@ -25,8 +25,16 @@ $rows = array();
 
 foreach ( $tabs as $tab ) {
 	$children = array();
+
 	foreach ( $tab['columns'] ?: array() as $column ) {
 		$child = MegaMenu::get_column_link( $column );
+		if ( $child ) {
+			$children[] = $child;
+		}
+	}
+
+	foreach ( $tab['images'] ?: array() as $card ) {
+		$child = MegaMenu::get_column_link( $card );
 		if ( $child ) {
 			$children[] = $child;
 		}
