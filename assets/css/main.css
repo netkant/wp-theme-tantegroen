@@ -1738,6 +1738,28 @@ a:not([class]) {
   display: block;
   line-height: 0;
 }
+.woocommerce div.product .bundle_form .bundled_product--pattern {
+  grid-template-columns: 1fr;
+}
+.woocommerce div.product .bundle_form .bundled_product--pattern .bundled_product_images,
+.woocommerce div.product .bundle_form .bundled_product--pattern .bundled_product_title,
+.woocommerce div.product .bundle_form .bundled_product--pattern .product-attribute-buttons__header {
+  display: none;
+}
+.woocommerce div.product .bundle_form .bundled_product--pattern .single_variation_wrap.bundled_item_wrap {
+  display: none !important;
+}
+.woocommerce div.product .bundle_form .bundled_product--pattern .details {
+  grid-column: 1;
+  grid-template-columns: 1fr;
+}
+.woocommerce div.product .bundle_form .bundled_product--pattern table.variations {
+  grid-column: 1;
+  grid-row: 1;
+}
+.woocommerce div.product .bundle_form .bundled_product--pattern .product-attribute-buttons__list {
+  width: 100%;
+}
 
 .product-bundle-color-swatches {
   width: 100%;

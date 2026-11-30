@@ -49,10 +49,12 @@ class ProductBundleYarnItems extends Feature {
 	 * @var array<int|string, mixed>
 	 */
 	protected $filters = array(
-		'tg_enqueue_scripts'                   => 'register_script',
-		'woocommerce_bundled_item_price_html'  => array( 'append_yarn_unit', 10 ),
+		'tg_enqueue_scripts'                     => 'register_script',
+		'woocommerce_bundled_items'              => array( 'sort_bundled_items', 10 ),
+		'woocommerce_bundled_item_title'         => array( 'filter_item_title', 10 ),
+		'woocommerce_bundled_item_price_html'    => array( 'append_yarn_unit', 10 ),
 		'woocommerce_bundled_product_image_html' => array( 'filter_image_html', 10 ),
-		'woocommerce_bundled_item_classes'     => array( 'add_item_classes', 10 ),
+		'woocommerce_bundled_item_classes'       => array( 'add_item_classes', 10 ),
 	);
 
 	/**
@@ -127,6 +129,72 @@ class ProductBundleYarnItems extends Feature {
 	}
 
 	/**
+	 * Sorts bundled items: yarn first, then accessories, then pattern/language last.
+	 *
+	 * @param array<int, WC_Bundled_Item> $bundled_items Bundled items keyed by item ID.
+	 * @param mixed                       $bundle        Bundle product (unused).
+	 * @return array<int, WC_Bundled_Item>
+	 */
+	public function sort_bundled_items( array $bundled_items, $bundle ): array {
+		unset( $bundle );
+
+		if ( count( $bundled_items ) < 2 ) {
+			return $bundled_items;
+		}
+
+		$indexed = array();
+		$order   = 0;
+		foreach ( $bundled_items as $id => $item ) {
+			$indexed[] = array(
+				'id'    => $id,
+				'item'  => $item,
+				'order' => $order,
+			);
+			++$order;
+		}
+
+		uasort(
+			$indexed,
+			function ( array $a, array $b ): int {
+				$group_a = $this->get_sort_group( $a['item'] );
+				$group_b = $this->get_sort_group( $b['item'] );
+
+				if ( $group_a !== $group_b ) {
+					return $group_a <=> $group_b;
+				}
+
+				return $a['order'] <=> $b['order'];
+			}
+		);
+
+		$sorted = array();
+		foreach ( $indexed as $entry ) {
+			$sorted[ $entry['id'] ] = $entry['item'];
+		}
+
+		return $sorted;
+	}
+
+	/**
+	 * Hides the product title for pattern/language bundled items.
+	 *
+	 * @param string          $title        Bundled item title.
+	 * @param WC_Bundled_Item $bundled_item Bundled item.
+	 * @return string
+	 */
+	public function filter_item_title( string $title, $bundled_item ): string {
+		if ( ! $bundled_item instanceof WC_Bundled_Item ) {
+			return $title;
+		}
+
+		if ( $this->is_pattern_item( $bundled_item ) ) {
+			return '';
+		}
+
+		return $title;
+	}
+
+	/**
 	 * Appends " / nøgle" to yarn bundled item prices.
 	 *
 	 * @param string          $price_html   Filtered price HTML.
@@ -165,6 +233,10 @@ class ProductBundleYarnItems extends Feature {
 
 		if ( ! $bundled_item instanceof WC_Bundled_Item ) {
 			return $html;
+		}
+
+		if ( $this->is_pattern_item( $bundled_item ) ) {
+			return '';
 		}
 
 		$swatch = $this->get_selected_swatch_image( $bundled_item );
@@ -258,10 +330,31 @@ class ProductBundleYarnItems extends Feature {
 		}
 
 		if ( $this->is_pattern_item( $bundled_item ) ) {
-			return __( 'OPSKRIFT', 'tg' );
+			return __( 'SPROG', 'tg' );
 		}
 
 		return null;
+	}
+
+	/**
+	 * Sort group for a bundled item (lower = earlier).
+	 *
+	 * @param mixed $bundled_item Bundled item.
+	 */
+	private function get_sort_group( $bundled_item ): int {
+		if ( ! $bundled_item instanceof WC_Bundled_Item ) {
+			return 1;
+		}
+
+		if ( $this->is_yarn_item( $bundled_item ) ) {
+			return 0;
+		}
+
+		if ( $this->is_pattern_item( $bundled_item ) ) {
+			return 2;
+		}
+
+		return 1;
 	}
 
 	/**
@@ -274,7 +367,7 @@ class ProductBundleYarnItems extends Feature {
 	}
 
 	/**
-	 * Whether the bundled product is a knitting pattern.
+	 * Whether the bundled product is a knitting pattern / language item.
 	 *
 	 * @param WC_Bundled_Item $bundled_item Bundled item.
 	 */

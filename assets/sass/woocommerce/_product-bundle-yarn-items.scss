@@ -159,6 +159,35 @@
 			}
 		}
 	}
+
+	.bundled_product--pattern {
+		grid-template-columns: 1fr;
+
+		.bundled_product_images,
+		.bundled_product_title,
+		.product-attribute-buttons__header {
+			display: none;
+		}
+
+		// PB sets inline display:block on this wrap — !important needed to hide qty/price.
+		.single_variation_wrap.bundled_item_wrap {
+			display: none !important;
+		}
+
+		.details {
+			grid-column: 1;
+			grid-template-columns: 1fr;
+		}
+
+		table.variations {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.product-attribute-buttons__list {
+			width: 100%;
+		}
+	}
 }
 
 .product-bundle-color-swatches {
