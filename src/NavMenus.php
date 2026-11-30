@@ -41,8 +41,12 @@ class NavMenus extends Feature {
 	public function register_menus(): void {
 		register_nav_menus(
 			array(
-				'primary'   => __( 'Main menu', 'tg' ),
-				'secondary' => __( 'Top bar menu', 'tg' ),
+				'primary'            => __( 'Main menu', 'tg' ),
+				'secondary'          => __( 'Top bar menu', 'tg' ),
+				'footer_om_os'       => __( 'Footer Om os', 'tg' ),
+				'footer_services'    => __( 'Footer Services', 'tg' ),
+				'footer_betingelser' => __( 'Footer Betingelser', 'tg' ),
+				'footer_folg_os'     => __( 'Footer Følg os', 'tg' ),
 			)
 		);
 	}

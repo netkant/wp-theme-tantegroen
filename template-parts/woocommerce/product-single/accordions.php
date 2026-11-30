@@ -23,15 +23,14 @@ if ( empty( $items ) || ! is_array( $items ) ) {
 		<?php
 		$title = isset( $item['title'] ) ? (string) $item['title'] : '';
 		$title = (string) apply_filters( 'woocommerce_product_' . $key . '_tab_title', $title, $key );
-		$open  = ( 'additional_information' === $key );
 		?>
 		<details
 			class="product-single-accordion product-single-accordion--<?php echo esc_attr( (string) $key ); ?>"
 			id="product-accordion-<?php echo esc_attr( (string) $key ); ?>"
-			<?php echo $open ? 'open' : ''; ?>
 		>
 			<summary class="product-single-accordion__summary">
-				<?php echo wp_kses_post( $title ); ?>
+				<span class="product-single-accordion__title"><?php echo wp_kses_post( $title ); ?></span>
+				<span class="product-single-accordion__icon" aria-hidden="true"></span>
 			</summary>
 			<div class="product-single-accordion__panel entry-content">
 				<?php

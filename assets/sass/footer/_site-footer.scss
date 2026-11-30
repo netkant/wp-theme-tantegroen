@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+.site-footer {
+    background-color: var(--wp--preset--color--background);
+    color: var(--wp--preset--color--text);
+    font-family: var(--wp--custom--typography--body);
+    font-size: var(--wp--preset--font-size--footer);
+    line-height: 1;
+
+    // Override theme.json link styles (18px / underline).
+    a {
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    li {
+        display: block;
+        line-height: 1;
+    }
+}

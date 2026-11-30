@@ -11,6 +11,7 @@ use TanteGroen\Theme;
 use TanteGroen\NavMenus;
 use TanteGroen\Header;
 use TanteGroen\MegaMenu;
+use TanteGroen\FooterSettings;
 use TanteGroen\AdvancedCustomFields;
 use TanteGroen\BlockCategories;
 use TanteGroen\AllowedBlocks;
@@ -55,6 +56,7 @@ Feature::bootstrap(
 		NavMenus::class,
 		Header::class,
 		MegaMenu::class,
+		FooterSettings::class,
 		AdvancedCustomFields::class,
 		BlockCategories::class,
 		AllowedBlocks::class,

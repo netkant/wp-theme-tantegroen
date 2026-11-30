@@ -6,7 +6,9 @@
  */
 ?>
 <footer class="site-footer">
-	<p>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></p>
+	<?php get_template_part( 'template-parts/footer/main' ); ?>
+	<?php get_template_part( 'template-parts/footer/meta' ); ?>
+	<?php get_template_part( 'template-parts/footer/bottom-bar' ); ?>
 </footer>
 
 <?php wp_footer(); ?>

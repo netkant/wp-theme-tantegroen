@@ -27,7 +27,7 @@ if ( empty( $items ) || ! is_array( $items ) ) {
 		?>
 		<li class="product-highlights__item">
 			<?php if ( is_array( $icon ) && ! empty( $icon['ID'] ) ) : ?>
-				<span class="product-highlights__icon">
+				<span class="product-highlights__icon" aria-hidden="true">
 					<?php
 					echo wp_get_attachment_image(
 						(int) $icon['ID'],
@@ -35,7 +35,7 @@ if ( empty( $items ) || ! is_array( $items ) ) {
 						false,
 						array(
 							'class'    => 'product-highlights__icon-image',
-							'alt'      => $icon['alt'] ?? '',
+							'alt'      => '',
 							'loading'  => 'lazy',
 							'decoding' => 'async',
 						)
@@ -43,12 +43,14 @@ if ( empty( $items ) || ! is_array( $items ) ) {
 					?>
 				</span>
 			<?php endif; ?>
-			<?php if ( '' !== $label ) : ?>
-				<p class="product-highlights__label"><?php echo esc_html( $label ); ?></p>
-			<?php endif; ?>
-			<?php if ( '' !== $text ) : ?>
-				<p class="product-highlights__text"><?php echo wp_kses_post( $text ); ?></p>
-			<?php endif; ?>
+			<div class="product-highlights__content">
+				<?php if ( '' !== $label ) : ?>
+					<p class="product-highlights__label"><?php echo esc_html( $label ); ?></p>
+				<?php endif; ?>
+				<?php if ( '' !== $text ) : ?>
+					<p class="product-highlights__text"><?php echo wp_kses_post( $text ); ?></p>
+				<?php endif; ?>
+			</div>
 		</li>
 	<?php endforeach; ?>
 </ul>

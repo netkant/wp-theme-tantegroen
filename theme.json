@@ -47,6 +47,11 @@
 					"slug": "link",
 					"name": "Link",
 					"color": "#222222"
+				},
+				{
+					"slug": "footer-bar",
+					"name": "Footer bar",
+					"color": "#EAE6D9"
 				}
 			]
 		},
@@ -129,6 +134,12 @@
 					"slug": "x-small",
 					"name": "Navigation",
 					"size": "12px",
+					"fluid": false
+				},
+				{
+					"slug": "footer",
+					"name": "Footer",
+					"size": "13px",
 					"fluid": false
 				},
 				{
@@ -241,7 +252,8 @@
 				"header-text": "var(--wp--preset--color--text)",
 				"top-bar-bg": "var(--wp--preset--color--primary)",
 				"top-bar-text": "var(--wp--preset--color--background)",
-				"header-divider": "var(--wp--preset--color--text-extra)"
+				"header-divider": "var(--wp--preset--color--text-extra)",
+				"footer-bar": "var(--wp--preset--color--footer-bar)"
 			},
 			"typography": {
 				"heading": "var(--wp--preset--font-family--times-new-roman)",

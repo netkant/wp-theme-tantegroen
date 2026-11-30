@@ -45,7 +45,7 @@ class ProductAccordions extends Feature {
 	}
 
 	/**
-	 * Renames/reorders core tabs and removes reviews for the accordion UI.
+	 * Renames/reorders core tabs, removes reviews, and appends ACF accordion rows.
 	 *
 	 * @param array<string, array<string, mixed>> $tabs Product tabs.
 	 * @return array<string, array<string, mixed>>
@@ -67,7 +67,69 @@ class ProductAccordions extends Feature {
 
 		unset( $tabs['reviews'] );
 
+		return $this->append_acf_tabs( $tabs );
+	}
+
+	/**
+	 * Adds product-level ACF repeater rows as WooCommerce tabs.
+	 *
+	 * @param array<string, array<string, mixed>> $tabs Product tabs.
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function append_acf_tabs( array $tabs ): array {
+		if ( ! function_exists( 'get_field' ) ) {
+			return $tabs;
+		}
+
+		$rows = get_field( 'product_accordions' );
+		if ( empty( $rows ) || ! is_array( $rows ) ) {
+			return $tabs;
+		}
+
+		$priority = 20;
+
+		foreach ( $rows as $index => $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$title   = isset( $row['title'] ) ? trim( (string) $row['title'] ) : '';
+			$content = isset( $row['content'] ) ? (string) $row['content'] : '';
+
+			if ( '' === $title || '' === trim( wp_strip_all_tags( $content ) ) ) {
+				continue;
+			}
+
+			$key = 'acf_' . (int) $index;
+
+			$tabs[ $key ] = array(
+				'title'    => $title,
+				'priority' => $priority,
+				'callback' => array( $this, 'render_acf_panel' ),
+				'content'  => $content,
+			);
+
+			$priority += 5;
+		}
+
 		return $tabs;
+	}
+
+	/**
+	 * Prints WYSIWYG content for an ACF-driven accordion panel.
+	 *
+	 * @param string               $key Tab key.
+	 * @param array<string, mixed> $tab Tab definition.
+	 */
+	public function render_acf_panel( string $key, array $tab ): void {
+		unset( $key );
+
+		$content = isset( $tab['content'] ) ? (string) $tab['content'] : '';
+		if ( '' === $content ) {
+			return;
+		}
+
+		echo apply_filters( 'the_content', $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered via the_content.
 	}
 
 	/**

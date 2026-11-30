@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+.footer-bottom {
+    background-color: var(--wp--custom--color--footer-bar);
+    color: var(--wp--preset--color--text);
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--xs);
+        padding-block: var(--wp--preset--spacing--sm);
+
+        @include mq($bp-md) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--wp--preset--spacing--md);
+        }
+    }
+
+    &__locale {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--wp--preset--spacing--md);
+        font-size: var(--wp--preset--font-size--footer);
+        line-height: 1.4;
+    }
+
+    &__language {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+    }
+
+    &__chevron {
+        display: inline-block;
+        width: 0.4em;
+        height: 0.4em;
+        border-inline-end: 1.5px solid currentColor;
+        border-block-end: 1.5px solid currentColor;
+        transform: rotate(45deg) translateY(-0.1em);
+    }
+
+    &__copyright {
+        margin: 0;
+        font-size: var(--wp--preset--font-size--footer);
+        line-height: 1.4;
+    }
+}

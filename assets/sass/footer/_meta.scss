@@ -1,0 +1,111 @@
+@use '../abstracts' as *;
+
+.footer-meta {
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--md);
+        padding-block: var(--wp--preset--spacing--md) var(--wp--preset--spacing--lg);
+
+        @include mq($bp-lg) {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: flex-start;
+            gap: var(--wp--preset--spacing--lg);
+        }
+    }
+
+    &__social {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--sm);
+    }
+
+    &__divider {
+        display: none;
+
+        @include mq($bp-lg) {
+            display: block;
+            align-self: stretch;
+            width: 1px;
+            background-color: var(--wp--preset--color--text);
+            opacity: 0.2;
+            margin-inline-end: auto;
+        }
+    }
+
+    &__trust {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--md);
+
+        @include mq($bp-md) {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: var(--wp--preset--spacing--lg); 
+        }
+    }
+
+    &__group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--sm);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: var(--wp--preset--font-size--usp);
+        font-weight: 400;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    &__icons {
+        @include list-reset;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--wp--preset--spacing--xs);
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+
+        img {
+            display: block;
+            width: auto;
+            max-height: 16px;
+            height: auto;
+        }
+    }
+}
+
+.footer-social {
+    &__list {
+        @include list-reset;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--wp--preset--spacing--md);
+    }
+
+    &__item {
+        display: block;
+        line-height: 1;
+    }
+
+    &__link {
+        display: block;
+        color: inherit;
+        font-size: var(--wp--preset--font-size--footer);
+        line-height: 1;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
