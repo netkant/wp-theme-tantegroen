@@ -25,6 +25,7 @@ use TanteGroen\WooCommerce\ProductSingle\ProductBundleYarnItems;
 use TanteGroen\WooCommerce\ProductSingle\ProductColorSwatches;
 use TanteGroen\WooCommerce\ProductSingle\ProductGallery;
 use TanteGroen\WooCommerce\ProductSingle\ProductHighlights;
+use TanteGroen\WooCommerce\ProductSingle\ProductInfoGuide;
 use TanteGroen\WooCommerce\ProductSingle\ProductKitPatternLink;
 use TanteGroen\WooCommerce\ProductSingle\ProductSummary;
 
@@ -67,6 +68,7 @@ Feature::bootstrap(
 		ProductGallery::class,
 		ProductSummary::class,
 		ProductHighlights::class,
+		ProductInfoGuide::class,
 		ProductKitPatternLink::class,
 		ProductAccordions::class,
 		ProductColorSwatches::class,

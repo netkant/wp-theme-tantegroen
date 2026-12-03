@@ -1,0 +1,304 @@
+{
+    "key": "group_tg_product_info_guide",
+    "title": "Info & Guide",
+    "fields": [
+        {
+            "key": "field_tg_ig_tab_videos",
+            "label": "Videoguides",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_tg_ig_section_title",
+            "label": "Section title",
+            "name": "info_guide_section_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Vises over videolisten, f.eks. TRIN FOR TRIN.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "TRIN FOR TRIN",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tg_ig_section_description",
+            "label": "Section description",
+            "name": "info_guide_section_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "Fire korte videoguides følger dig gennem de vigtigste teknikker i opskriften. Vælg en guide for at se den.",
+            "new_lines": "br"
+        },
+        {
+            "key": "field_tg_ig_videos",
+            "label": "Videoguides",
+            "name": "info_guide_videos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Udfyld fil og/eller URL. Hvis begge er sat, bruges filen.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_tg_ig_video_title",
+            "button_label": "Tilføj video",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_tg_ig_video_title",
+                    "label": "Titel",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "Sådan slår du op",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_tg_ig_videos"
+                },
+                {
+                    "key": "field_tg_ig_video_duration",
+                    "label": "Varighed",
+                    "name": "duration",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "2:14",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_tg_ig_videos"
+                },
+                {
+                    "key": "field_tg_ig_video_file",
+                    "label": "Videofil",
+                    "name": "video_file",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_size": "",
+                    "max_size": "",
+                    "mime_types": "mp4,webm,ogg,m4v",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_tg_ig_videos"
+                },
+                {
+                    "key": "field_tg_ig_video_url",
+                    "label": "Video-URL",
+                    "name": "video_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "YouTube, Vimeo eller direkte MP4-link.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "https://",
+                    "parent_repeater": "field_tg_ig_videos"
+                }
+            ]
+        },
+        {
+            "key": "field_tg_ig_tab_how",
+            "label": "Sådan fungerer det",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_tg_ig_how_left_title",
+            "label": "Venstre titel",
+            "name": "info_guide_how_left_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tg_ig_how_right_title",
+            "label": "Højre titel",
+            "name": "info_guide_how_right_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tg_ig_how_left_content",
+            "label": "Venstre indhold",
+            "name": "info_guide_how_left_content",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_tg_ig_how_right_content",
+            "label": "Højre indhold",
+            "name": "info_guide_how_right_content",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "product"
+            },
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "product_cat:strikkeopskrifter"
+            }
+        ]
+    ],
+    "menu_order": 25,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Info & Guide-sektion på strikkeopskrift-produktsider.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1764766800
+}

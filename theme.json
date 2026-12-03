@@ -29,6 +29,11 @@
 					"color": "#F4F2EA"
 				},
 				{
+					"slug": "background-secondary",
+					"name": "Background secondary",
+					"color": "#EDEAE0"
+				},
+				{
 					"slug": "text",
 					"name": "Text",
 					"color": "#040606"

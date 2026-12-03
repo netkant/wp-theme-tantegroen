@@ -33,16 +33,29 @@ class ContentWrapper extends Feature {
 	}
 
 	/**
-	 * Opens the theme content container.
+	 * Opens the theme content wrapper.
+	 *
+	 * Single products use per-section containers (like header/footer).
+	 * Other WooCommerce views keep the shared container shell.
 	 */
 	public function open(): void {
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			echo '<main id="main" class="site-main" role="main">';
+			return;
+		}
+
 		echo '<div class="container"><div class="container__inner"><main id="main" class="site-main" role="main">';
 	}
 
 	/**
-	 * Closes the theme content container.
+	 * Closes the theme content wrapper.
 	 */
 	public function close(): void {
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			echo '</main>';
+			return;
+		}
+
 		echo '</main></div></div>';
 	}
 }

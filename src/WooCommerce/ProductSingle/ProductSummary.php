@@ -19,8 +19,12 @@ class ProductSummary extends Feature {
 	 * @var array<int|string, mixed>
 	 */
 	protected $actions = array(
-		'wp'                                 => 'reposition_summary',
-		'woocommerce_single_product_summary' => array( 'render_brand', 6 ),
+		'wp'                                      => 'reposition_summary',
+		'woocommerce_single_product_summary'      => array( 'render_brand', 6 ),
+		'woocommerce_after_single_product_summary' => array(
+			array( 'open_after_sections', 14 ),
+			array( 'close_after_sections', 25 ),
+		),
 	);
 
 	/**
@@ -42,6 +46,20 @@ class ProductSummary extends Feature {
 		if ( isset( $GLOBALS['WC_Brands'] ) && is_object( $GLOBALS['WC_Brands'] ) ) {
 			remove_action( 'woocommerce_product_meta_end', array( $GLOBALS['WC_Brands'], 'show_brand' ) );
 		}
+	}
+
+	/**
+	 * Opens the container for upsells / related products.
+	 */
+	public function open_after_sections(): void {
+		echo '<div class="container product-single-after"><div class="container__inner product-single-after__inner">';
+	}
+
+	/**
+	 * Closes the container for upsells / related products.
+	 */
+	public function close_after_sections(): void {
+		echo '</div></div>';
 	}
 
 	/**
