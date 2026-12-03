@@ -329,10 +329,7 @@ class ProductBundleYarnItems extends Feature {
 			return __( 'GARN', 'tg' );
 		}
 
-		if ( $this->is_pattern_item( $bundled_item ) ) {
-			return __( 'SPROG', 'tg' );
-		}
-
+		// Pattern items use per-attribute headers (OPSKRIFT / SPROG) from ProductAttributeButtons.
 		return null;
 	}
 

@@ -10,6 +10,7 @@
  *     @type bool                             $has_selection
  *     @type array<int, array<string, mixed>> $items
  *     @type string                           $select_html
+ *     @type bool                             $is_format
  * }
  */
 
@@ -24,15 +25,20 @@ $attribute_label = isset( $args['attribute_label'] ) ? (string) $args['attribute
 $has_selection   = ! empty( $args['has_selection'] );
 $items           = $args['items'] ?? array();
 $select_html     = isset( $args['select_html'] ) ? (string) $args['select_html'] : '';
+$is_format       = ! empty( $args['is_format'] );
 
 if ( empty( $items ) || ! is_array( $items ) ) {
 	return;
 }
 
 $attr_slug = sanitize_title( $attribute );
+$root_classes = array( 'product-attribute-buttons' );
+if ( $is_format ) {
+	$root_classes[] = 'product-attribute-buttons--format';
+}
 ?>
 <div
-	class="product-attribute-buttons"
+	class="<?php echo esc_attr( implode( ' ', $root_classes ) ); ?>"
 	data-attribute="<?php echo esc_attr( $attribute ); ?>"
 	data-attribute_name="attribute_<?php echo esc_attr( $attr_slug ); ?>"
 >
@@ -53,6 +59,7 @@ $attr_slug = sanitize_title( $attribute );
 			<?php
 			$value    = isset( $item['value'] ) ? (string) $item['value'] : '';
 			$label    = isset( $item['label'] ) ? (string) $item['label'] : '';
+			$hint     = isset( $item['hint'] ) ? (string) $item['hint'] : '';
 			$selected = ! empty( $item['selected'] );
 			$in_stock = ! empty( $item['in_stock'] );
 			$classes  = array( 'product-attribute-buttons__item' );
@@ -61,6 +68,7 @@ $attr_slug = sanitize_title( $attribute );
 			}
 			if ( ! $in_stock ) {
 				$classes[] = 'is-out-of-stock';
+				$classes[] = 'is-disabled';
 			}
 			?>
 			<li class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
@@ -71,7 +79,10 @@ $attr_slug = sanitize_title( $attribute );
 					aria-pressed="<?php echo $selected ? 'true' : 'false'; ?>"
 					<?php disabled( ! $in_stock ); ?>
 				>
-					<?php echo esc_html( $label ); ?>
+					<span class="product-attribute-buttons__option-label"><?php echo esc_html( $label ); ?></span>
+					<?php if ( '' !== $hint ) : ?>
+						<span class="product-attribute-buttons__option-hint"><?php echo esc_html( $hint ); ?></span>
+					<?php endif; ?>
 				</button>
 			</li>
 		<?php endforeach; ?>

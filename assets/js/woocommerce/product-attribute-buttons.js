@@ -14,12 +14,14 @@
 				return String(this.value) === value;
 			});
 			var selected = String($select.val()) === value;
-			var disabled = $option.length ? !!$option.prop('disabled') : false;
+			// Missing select option = unavailable (e.g. Digital on print-only products).
+			var disabled = !$option.length || !!$option.prop('disabled');
 
 			$button.attr('aria-pressed', selected ? 'true' : 'false');
 			$button.prop('disabled', disabled);
 			$button.closest('.product-attribute-buttons__item').toggleClass('is-selected', selected);
 			$button.closest('.product-attribute-buttons__item').toggleClass('is-disabled', disabled);
+			$button.closest('.product-attribute-buttons__item').toggleClass('is-out-of-stock', disabled);
 		});
 
 		syncCheckmark($root, $select);

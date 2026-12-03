@@ -164,8 +164,7 @@
 		grid-template-columns: 1fr;
 
 		.bundled_product_images,
-		.bundled_product_title,
-		.product-attribute-buttons__header {
+		.bundled_product_title {
 			display: none;
 		}
 
@@ -184,8 +183,16 @@
 			grid-row: 1;
 		}
 
+		.product-attribute-buttons {
+			margin-bottom: var(--wp--preset--spacing--sm);
+		}
+
 		.product-attribute-buttons__list {
 			width: 100%;
+		}
+
+		.product-attribute-buttons__check {
+			display: none;
 		}
 	}
 }
